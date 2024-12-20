@@ -1,0 +1,13 @@
+Packages required to to run trigrams.ipynb.
+
+itertools: https://docs.python.org/3/library/itertools.html
+
+collections: https://docs.python.org/3/library/collections.html
+
+os: https://docs.python.org/3/library/os.html
+
+random: https://docs.python.org/3/library/random.html
+
+import json: https://docs.python.org/3/library/json.html
+
+No packages required to run anything files in elizachatbot.
