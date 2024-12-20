@@ -19,10 +19,9 @@ similar to talk therapy.
 
 ## Features
 ### `trigrams.ipynb`
-- **Trigram Generation**: Uses Shannon's third-order letter approximation model to
-      generate trigrams, predicting the next letter based on the weights of the last two letters
-      in the sequence.
-- **Trigram Extraction**: Starts with the trigram 'TH" and uses a sliding window approach to extract subsequent trigrams from the input text.
+- **Generator chaining**: Use Python’s itertools module to chain generators for processing the English works lazily.
+- **Trigram Generation**: Uses sliding window approach to create trigrams from the processed text. 
+- **Third-order letter approximation**: Usese Shannon's Third-order letter approximation model in conjunction with trigrams to build a model of the English Language.
 - **JSON Export**: Exports the Trigram model in the format of a key: trigram, value: frequency of trigram.
     
 ### `elizachatbot`
@@ -58,9 +57,9 @@ Step by step instructions how to run elizachatbot
 ## dependencies
 dependencies for trigrams.ipynb as per requirements.txt:
 
-- itertools: USED for efficient data processing 
+- itertools: Used for efficient data processing 
 
-- collections: fProvides efficient data structures.    
+- collections: Provides efficient data structures.    
 
 - os: Used for handling file directories.
 
