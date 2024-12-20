@@ -5,9 +5,9 @@
 */
 
 
-/* Declare 'patterns' as constant
-   Define 'patterns' as an object containing arrays of objects that are composed of regular expressions and responses. 
-*/
+// Declare 'patterns' as constant
+// Define 'patterns' as an object containing arrays of objects that are composed of regular expressions and responses. 
+// Generative AI used to to create the regular expresions.
 const patterns = {
     // Regex and responses for greetings.
     greetingPattern:[
@@ -43,7 +43,7 @@ const patterns = {
     needPattern:[
         {
             // Regular expression to detect if user entered "I need x".
-            regex:/i\s*need\s+to\s+(.+)/i,
+            regex:/i\s*need\s+(?!to\b)(.+)/i,
             
             // Responses parsing 'x' if a match is detected.
             responses:[
@@ -57,7 +57,7 @@ const patterns = {
     // Regex and responses for being reminded of someone.
     reminderPattern:[
         {
-            // Regular expression to detect if user entered "you remind of" x.
+            // Regular expression to detect if user entered "you remind me of" 'x'.
             regex: /you\s*remind\s*me\s*of\s*(.+)/i,
 
             // Responses parsing 'x' if a match is detected.
@@ -113,6 +113,20 @@ const patterns = {
             ]
         }
     ],
+    // Regex and responses for I am satements.
+    selfPattern:[
+        {
+            // Regular expression to detect if user eneterd "I am x"
+            regex:/^(?:why.*are|how.*way|what.*like|i\s*am\s*(?:feeling\s*)?)(.+?)\??$/i,
+
+            // Reponses if a match is detected.
+            responses:[
+                "Why do you think you are {1}?",
+                "How long have you felt that way?",
+                "What made you feel like {1}?"   
+            ]
+        }
+    ],
 
     // Regex and responses if other patterns aren't matched.
     generalPattern: [
@@ -142,16 +156,23 @@ const patternGroups = [
     'familyPattern',
     'sorryPattern',
     'goodbyePattern',
+    'selfPattern',
     'generalPattern' 
 ]
 
 
 // Function to reflect responses.
 function reflect(text){  
+    // Method chaining to process text,
     return text
+    // Convert to lowercase.
     .toLowerCase()
+    // Split the text into a string array of words
     .split(' ')
+    // If the word exists in 'reflections' replace with reflected value.
+    // If not word remains unchanged.
     .map(word => reflections[word] || word)
+    // Converts array of words back into a string.
     .join(' ');
 }
 
@@ -160,12 +181,15 @@ function respond(user_input){
 
     // Removes white space and converts to lowercase.
     const cleanedInput = user_input.trim().toLowerCase()
+    
     //console.log("Cleaned input: ", cleanedInput)
     
     // Iterating  through the 'patternsGroup' array of objects.
     for(const group of patternGroups){
+        
         // Iterating through the array of pattern objects and access each pattern in the current group.
         for (const pattern of patterns[group]){
+            
             //console.log("Testing group:", group);
             //console.log("Testing pattern:", pattern.regex)
 
@@ -185,6 +209,7 @@ function respond(user_input){
                 // if the reflected groups contain any strings, insert them into response.
                 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace
                 if(match.length > 1){
+                    
                     const finalResponse = response.replace(/{(\d+)}/g, (_, index) => match[parseInt(index)] || '')
                     // console.log("Final response after replacements: ", finalResponse)
                     // Return modified Response.
@@ -235,8 +260,10 @@ function sendMessage(){
 
 // tests
 function testUserInput(){
+    // Array of objects containing different test cases.
     const testCases = [
         {
+            // Expected responses when user sends "hello" to ELIZA.
             input: "hello",
             expectedResponses: [
                 "Hello! How are you feeling today?",
@@ -245,6 +272,7 @@ function testUserInput(){
             ]
         },
         {
+            // Expected responses when user sends "I am feeling happy" to ELIZA.
             input: "I am feeling happy",
             expectedResponses: [
                 "Why do you think you are happy?",
@@ -254,14 +282,16 @@ function testUserInput(){
 
         },
         {
-            input: "You remind me of laura.",
+            // Expected responses when user sends "You remind me of peter" to ELIZA.
+            input: "You remind me of peter.",
             expectedResponses:[
-                "Why do you think I remind you of laura?",
+                "Why do you think I remind you of peter?",
                 "What makes you think of laura when talking to me?",
-                "Is it a good feeling to be reminded of laura.?"
+                "Is it a good feeling to be reminded of peter.?"
             ]
         },
         {
+            // Expected responses when user sends "I need to sleep" to ELIZA.
             input: "I need to sleep",
             expectedResponses: [
                 "Why do you need sleep?",
@@ -270,6 +300,7 @@ function testUserInput(){
             ]
         },
         {   
+            // Expected responses when user sends "My mother said" to ELIZA.
             input: "My mother said",
             expectedResponses: [
                 "Tell me more about your family.",
@@ -279,6 +310,7 @@ function testUserInput(){
 
         },
         {
+            // Expected responses when user sends "Sorry about that" to ELIZA.
             input: "Sorry about that.",
             expectedResponses: [
                 "No need to apologize.",
@@ -287,6 +319,7 @@ function testUserInput(){
             ]
         },
         {
+            // Expected responses when user sends "Bye for now." to ELIZA.
             input: "Bye for now.",
             expectedResponses:[
                 "Goodbye! Take care.",
@@ -295,6 +328,7 @@ function testUserInput(){
             ]
         },
         {
+            // Expected responses when user sends "I had a tough day." to ELIZA.
             input: "I had a tough day.",
             expectedResponses: [
                 "Can you tell me more?",
@@ -303,16 +337,35 @@ function testUserInput(){
                 "What do you mean by that?",
                 "Interesting... go on."
             ]
+        },
+        {
+            // Expected responses when user sends "I am feeling sad" to ELIZA.
+            input: "I am feeling sad",
+            expectedResponses: [
+                "Why do you think you are sad?",
+                "How long have you felt that way?",
+                "What made you feel like sad?"   
+            ]
         }
 
     ]
+
+    // Iterates throut test cases
     for (const testCase of testCases) {
+
+        // calls the respond function on the test case.
         const actualResponse = respond(testCase.input)
 
+        // Logs the user input to console.
         console.log(`Testing input: "${testCase.input}"`)
+
+        // Logs the expected responses as a string array.
         console.log(`Expected responses: [${testCase.expectedResponses.join(", ")}]`)
+
+        // logs the actual response from the respond function.
         console.log(`Actual response: "${actualResponse}"`)
 
+        // Checks if the expected responses in the test case match that of the actual response from the respond function.
         if (testCase.expectedResponses.includes(actualResponse)) {
             console.log(`Test Passed for input "${testCase.input}"`)
         } else {
@@ -321,7 +374,8 @@ function testUserInput(){
     }
 }
 
-testUserInput()
+// Uncomment to run tests.
+// testUserInput()
 
 
 
