@@ -22,11 +22,11 @@ similar to talk therapy.
 - **Trigram Generation**: Uses Shannon's third-order letter approximation model to
       generate trigrams, predicting the next letter based on the weights of the last two letters
       in the sequence.
-- **Trigram Extraction**: Starts with the trigram 'TH" and uses a sliding window approach to            extract subsequent trigrams from the input text.
-- **JSON Export**: Exports the Trigram model in the format of a key: trigram, value: frequency of        trigram.
+- **Trigram Extraction**: Starts with the trigram 'TH" and uses a sliding window approach to extract subsequent trigrams from the input text.
+- **JSON Export**: Exports the Trigram model in the format of a key: trigram, value: frequency of trigram.
     
-list of features for elizachatbot:
-- **Pattern Matching**: Identifies key phrases/words in user input using regular                        expressions and matches to some fixed responses and some dynamic responses.
+### `elizachatbot`
+- **Pattern Matching**: Identifies key phrases/words in user input using regular expressions and matches to some fixed responses and some dynamic responses.
 - **Reflective Responses**: Reflects user input to mimic talk therapy.
 - **Deployment**: Deploy to GitHub Pages for easy interaction.
 
@@ -51,7 +51,7 @@ Restart the kernel.
 Run all cells.
 
 Step by step instructions how to run elizachatbot
-1. Go to [URL].
+1. Go to [Deployment](https://swordslinger.github.io/emergingtechproject/)
 2. Type text into input field at the bottom of the screen.
 3. Use the predefined inputs to guide your interaction with the chatbot.
 
@@ -71,41 +71,34 @@ dependencies for trigrams.ipynb as per requirements.txt:
 dependencies for elizachatbot:
 None needed
 
-
-
-
 ## License
 No Licences
 
 # Acknowledgements
-trigrams.ipynb
-Third Order Letter Approximation: https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf
-os.listdir function reference: https://docs.python.org/3/library/os.html#os.listdir
-os.path.join: https://docs.python.org/3/library/os.path.html#os.path.join
-Generators: https://realpython.com/introduction-to-python-generators/
-            https://docs.python.org/3/howto/functional.html#generators
-itertools module: https://realpython.com/python-itertools/
-Dropwhile: https://docs.python.org/3/library/itertools.html#itertools.dropwhile
-Takewhile: https://docs.python.org/3/library/itertools.html#itertools.takewhile
-with statement: https://realpython.com/python-with-statement/
-https://chatgpt.com/share/66ffdf0f-4094-800d-9ae9-63ffb9b20043
-https://github.com/ianmcloughlin/2425_emerging_technologies/blob/main/02_language_models.ipynb
-Filter: https://realpython.com/python-filter-function/
-Sliding window: https://dev.to/sanukhandev/the-sliding-window-technique-a-powerful-algorithm-for-javascript-developers-3nfm Trigram creation: 
-                https://github.com/ianmcloughlin/2425_emerging_technologies/blob/main/02_language_models.ipynb 
-NLTK source code: https://github.com/nltk/nltk/blob/develop/nltk/util.py
+### trigrams.ipynb
+- [Third Order Letter Approximation: Shannon's Entropy Paper](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf)
+- [os.listdir function reference: Python Documentation - os.listdir](https://docs.python.org/3/library/os.html#os.listdir)
+- [os.path.join: Python Documentation - os.path.join](https://docs.python.org/3/library/os.path.html#os.path.join)
+- [Generators: Real Python - Introduction to Python Generators](https://realpython.com/introduction-to-python-generators/)
+- [Python Documentation - Generators](https://docs.python.org/3/howto/functional.html#generators)
+- [itertools module: Real Python - itertools module](https://realpython.com/python-itertools/)
+- [dropwhile: Python Documentation - itertools.dropwhile](https://docs.python.org/3/library/itertools.html#itertools.dropwhile)
+- [takewhile: Python Documentation - itertools.takewhile](https://docs.python.org/3/library/itertools.html#itertools.takewhile)
+- [with statement: Real Python - Python with statement](https://realpython.com/python-with-statement/)
+- [ChatGPT Share](https://chatgpt.com/share/66ffdf0f-4094-800d-9ae9-63ffb9b20043)
+- [Ian McLoughlin's Language Models Notebook](https://github.com/ianmcloughlin/2425_emerging_technologies/blob/main/02_language_models.ipynb)
+- [filter: Real Python - filter function](https://realpython.com/python-filter-function/)
+- [Sliding Window: Dev.to - Sliding Window Technique](https://dev.to/sanukhandev/the-sliding-window-technique-a-powerful-algorithm-for-javascript-developers-3nfm)
+- [Trigram Creation: Ian McLoughlin's Language Models Notebook](https://github.com/ianmcloughlin/2425_emerging_technologies/blob/main/02_language_models.ipynb)
+- [NLTK Source Code: NLTK GitHub - nltk/util.py](https://github.com/nltk/nltk/blob/develop/nltk/util.py)
 
-elizachatbot
-ELIZA: https://dl.acm.org/doi/10.1145/365153.365168 <br>
-       https://github.com/ianmcloughlin/2425_emerging_technologies/blob/main/03_eliza.ipynb
-https://stackoverflow.com/questions/4550505/getting-a-random-value-from-a-javascript-array
-https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace
+### elizachatbot
+- [ELIZA: ACM Paper on ELIZA](https://dl.acm.org/doi/10.1145/365153.365168)
+- [Ian McLoughlin's ELIZA Notebook](https://github.com/ianmcloughlin/2425_emerging_technologies/blob/main/03_eliza.ipynb)
+- [StackOverflow - Getting a random value from a JavaScript array](https://stackoverflow.com/questions/4550505/getting-a-random-value-from-a-javascript-array)
+- [MDN - String.replace()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace)
 
-The following two are sources for commented code that was ultimately not used in the final submission.
-https://www.decodingweb.dev/javascript-list-comprehension
-https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice
-
-            
-
-
+The following two are sources for commented code that was ultimately not used in the final submission:
+- [Decoding Web - JavaScript List Comprehension](https://www.decodingweb.dev/javascript-list-comprehension)
+- [MDN - Array.slice()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice)
 
